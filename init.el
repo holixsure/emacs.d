@@ -186,6 +186,24 @@
 	 ("M-y" . consult-yank-pop)
 	 ;; Improved goto-line with live preview.
 	 ("M-g g" . consult-goto-line)))
+
+
+;; --------------------------------------------------
+;; vertico-posframe - an vertico extension, which lets vertico use posframe to show its candidate menu
+;; --------------------------------------------------
+(use-package vertico-posframe
+  :ensure t
+  :after vertico
+  :custom
+  (vertico-posframe-poshandler #'posframe-poshandler-frame-center)
+  (vertico-posframe-border-width 2)
+  (vertico-posframe-parameters
+   '((left-fringe . 8)
+     (right-fringe . 8)))
+  (vertico-posframe-fallback-mode #'vertico-buffer-modo)
+  :config
+  (vertico-posframe-mode 1))
+
 ;; Minibuffer config ends here.
 
 
